@@ -21,7 +21,6 @@ import com.filmonersene.website.services.abstracts.RecommendService;
 import com.filmonersene.website.services.abstracts.TmdbService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 

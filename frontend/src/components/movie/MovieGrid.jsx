@@ -1,4 +1,3 @@
-import Link from "next/link";
 import MovieCard from "./MovieCard";
 import AnimatedCard from "../animations/AnimatedCard";
 

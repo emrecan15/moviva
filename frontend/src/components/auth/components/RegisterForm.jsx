@@ -44,7 +44,6 @@ export default function RegisterForm({ setView, onClose }) {
 
       setSuccess(true);
 
-      console.log("Kayıt başarılı:", result.user);
     } catch (error) {
       console.error(error);
       setError("Kayıt sırasında bir hata oluştu.");

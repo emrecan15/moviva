@@ -11,7 +11,7 @@ export default function NotFound() {
       </h2>
 
       <p className="mt-2 max-w-md text-gray-600">
-        Aradığınız filme veya sayfaya ulaşılamıyor. URL'yi yanlış yazmış
+        Aradığınız filme veya sayfaya ulaşılamıyor. URL&apos;yi yanlış yazmış
         olabilir veya sayfa kaldırılmış olabilir.
       </p>
 

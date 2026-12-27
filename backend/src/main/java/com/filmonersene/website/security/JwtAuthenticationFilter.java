@@ -67,7 +67,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-            System.out.println(jwtUtil.isTokenValid(jwt, email));
             if (jwtUtil.isTokenValid(jwt, email)) {
                 UsernamePasswordAuthenticationToken authToken =
                         new UsernamePasswordAuthenticationToken(
@@ -78,7 +77,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authToken);
                
-                log.info("Authentication set edildi: " + SecurityContextHolder.getContext().getAuthentication());
             }
             
         }
@@ -98,7 +96,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         
         
         filterChain.doFilter(request, response);
-        log.info("Filter sonunda Authentication: " + SecurityContextHolder.getContext().getAuthentication());
 
     }
 

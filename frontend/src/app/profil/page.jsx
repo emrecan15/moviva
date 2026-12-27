@@ -6,7 +6,6 @@ import {
   FiStar,
   FiFilm,
   FiMessageCircle,
-  FiPlus,
   FiLock,
 } from "react-icons/fi";
 import { getAuthStatus } from "@/lib/auth";

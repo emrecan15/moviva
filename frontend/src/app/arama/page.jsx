@@ -15,7 +15,7 @@ export default async function SearchPage({ searchParams }) {
     <section className="w-full py-8">
       <div className="flex flex-col gap-6 max-w-7xl mx-auto px-4">
         <h1 className="text-2xl font-bold text-logo">
-          "{searchQuery}" için arama sonuçları
+          &quot;{searchQuery}&quot; için arama sonuçları
         </h1>
 
         {movies.length > 0 ? (

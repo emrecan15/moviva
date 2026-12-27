@@ -1,7 +1,5 @@
 "use client";
 import Link from "next/link";
-import { FaRegHeart } from "react-icons/fa6";
-import { BiDislike } from "react-icons/bi";
 import { MdOutlineBookmarkAdd } from "react-icons/md";
 import Rating from "./Rating";
 import Poster from "./Poster";
@@ -67,7 +65,7 @@ function RecommendedBy({ recommendedBy }) {
 
 function Comment({ comment }) {
   if (!comment) return null;
-  return <p className="text-xs text-gray-600 my-2 line-clamp-2">"{comment}"</p>;
+  return <p className="text-xs text-gray-600 my-2 line-clamp-2">&quot;{comment}&quot;</p>;
 }
 
 // 2. MovieActions bileşenine isLoggedIn prop'unu ekledik

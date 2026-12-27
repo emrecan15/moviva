@@ -19,7 +19,6 @@ import com.filmonersene.website.dtos.response.UpdateUserResponse;
 import com.filmonersene.website.services.abstracts.UserService;
 
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
 
 @RestController
 @RequestMapping("/api/user")

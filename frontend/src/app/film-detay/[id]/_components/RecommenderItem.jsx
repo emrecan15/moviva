@@ -1,6 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
-import { FiEdit3, FiCheck, FiX } from "react-icons/fi";
+import { FiEdit3 } from "react-icons/fi";
 import Avatar from "@/components/ui/Avatar";
 import UserTag from "@/components/ui/UserTag";
 import { updateRecommenderCommentAction } from "@/actions/commentActions";

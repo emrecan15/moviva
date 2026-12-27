@@ -38,13 +38,7 @@ public class SecurityConfig {
 
 	@Value("${app.base-url}")
 	private String backendUrl;
-/*
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
-        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-    }
 
- */
-    
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();

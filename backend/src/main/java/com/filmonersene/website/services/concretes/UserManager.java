@@ -8,7 +8,6 @@ import java.util.UUID;
 import com.filmonersene.website.exceptions.*;
 import com.filmonersene.website.repositories.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -106,7 +105,6 @@ public class UserManager implements UserService {
 
 	@Override
 	public GetUserInfoResponse getUserInfo(UserDetails userDetails) {
-		log.info("getUserInfo çalıştırıldı : "+userDetails.getUsername());
 		String userName = userDetails.getUsername();
 		User user = userRepository.findByEmail(userName)
 				.orElseThrow(() -> new UsernameNotFoundException("Kullanıcı bulunamadı."));

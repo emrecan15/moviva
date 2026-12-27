@@ -23,12 +23,6 @@ public class CreateUserRequest {
 	@Size(min=3,max=15,message="Kullanıcı adı en az 3 karakter, en fazla 15 karakter olabilir.")
 	private String username;
 	
-//	@NotBlank(message = "Ad boş olamaz")
-//	@Size(min=2,max=30,message = "Ad en az 2 karakter, en fazla 30 karakter olabilir.")
-//	private String name;
-//	@NotBlank(message = "Soyisim boş olamaz")
-//	private String surname;
-	
 	@NotBlank(message = "Email boş olamaz")
     @Email(message = "Geçerli bir email giriniz")
 	@Size(min=2,max=254,message = "Email en az 2 karakter, en fazla 254 karakter olabilir.")

@@ -60,22 +60,6 @@ export async function getGenreStats() {
     return [];
   }
 }
-/*
-export async function getLists({ page = 0, size = 4 }) {
-  const params = new URLSearchParams({
-    page: String(page),
-    size: String(size),
-  });
-
-  try {
-    return await fetchApi(`/lists?${params.toString()}`, { cache: "no-store" });
-  } catch (error) {
-    console.error("getLists Hatası:", error.message);
-    return { content: [], totalPages: 0 };
-  }
-}
-  */
-
 export async function getLists({ page = 0, size = 4 }) {
   const cookieStore = await cookies();
   if (!cookieStore.get("token")?.value) {

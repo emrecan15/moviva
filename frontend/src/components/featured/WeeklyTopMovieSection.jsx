@@ -1,8 +1,6 @@
 "use client";
-import MovieCard from "../movie/MovieCard";
 import { BsTrophyFill } from "react-icons/bs";
 import Rating from "../movie/Rating";
-import Button from "../ui/Button";
 import Poster from "../movie/Poster";
 import Genres from "../movie/Genres";
 import Avatar from "../ui/Avatar";
@@ -62,7 +60,6 @@ if (!movies || movies.length === 0) {
 }
 
 function LeftSection({ movie }) {
-  const genres = movie.genres;
   return (
     <div className="flex flex-1 min-w-0 flex-col text-center md:text-left gap-2 p-4">
       <div className="flex gap-1 text-sm text-gray-600 items-center mb-2 justify-center md:justify-start">
@@ -89,7 +86,7 @@ function LeftSection({ movie }) {
           <span>{movie.recommendedBy.username}</span>
         </div>
         <p className="text-sm text-gray-400 max-w-sm line-clamp-3">
-          "{movie.recommenderComment}"
+          &quot;{movie.recommenderComment}&quot;
         </p>
 
         <span className="flex items-center gap-2 px-6 h-10 rounded-full border border-danger font-semibold cursor-pointer transition-all duration-300 hover:bg-danger hover:text-white">

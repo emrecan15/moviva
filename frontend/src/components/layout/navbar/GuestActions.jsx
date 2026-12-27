@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Button from "../../ui/Button";
 import { AUTH_VIEW } from "../../auth/constants/auth";
 import { FiLogIn, FiUserPlus } from "react-icons/fi";

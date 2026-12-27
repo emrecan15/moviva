@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Avatar from "../../../components/ui/Avatar";
 import Poster from "../../../components/movie/Poster";
 import Rating from "../../../components/movie/Rating";
 import Genres from "../../../components/movie/Genres";
@@ -9,7 +8,6 @@ import FilmActions from "@/components/movie/FilmActions";
 import CommentForm from "@/components/movie/CommentForm";
 import Reveal from "@/components/animations/Reveal";
 import { getAuthStatus } from "@/lib/auth";
-import UserTag from "@/components/ui/UserTag";
 import MovieBackdrop from "./_components/MovieBackdrop";
 import AnimatedSection from "./_components/AnimatedSection";
 import CommentItem from "@/components/movie/CommentItem";
@@ -270,36 +268,6 @@ function MovieInfoItem({ label, value }) {
   );
 }
 
-{
-  /* 
-function RecommenderSection({ movie }) {
-  const recommender = movie.recommendedBy;
-
-  if (!recommender) {
-    return null;
-  }
-
-  return (
-    <div className="flex w-full flex-col space-y-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-      <div className="flex items-center gap-3">
-        <Avatar name={recommender.username} className="h-10 w-10" />
-
-        <span className="font-semibold text-logo">{recommender.username}</span>
-
-        <UserTag tag={recommender.tag} />
-      </div>
-
-      <div className="h-px w-full bg-slogan/10" />
-
-      <div className="font-sans text-sm italic leading-relaxed text-gray-600">
-        {movie.recommenderComment}
-      </div>
-    </div>
-  );
-}
-*/
-}
-
 function Comments({ movie, authStatus }) {
   const comments = movie.comments || [];
 
@@ -330,25 +298,4 @@ function Comments({ movie, authStatus }) {
       </div>
     </div>
   );
-}
-{
-  /*
-function Comment({ name = "", comment = "" }) {
-  return (
-    <div className="flex flex-col gap-3 rounded-xl border border-gray-100 bg-gray-50/50 p-4">
-      <div className="flex items-center gap-3">
-        <Avatar name={name} className="h-8 w-8" />
-
-        <span className="text-sm font-semibold">{name}</span>
-      </div>
-
-      <div>
-        <span className="font-sans text-sm leading-relaxed text-gray-700">
-          {comment}
-        </span>
-      </div>
-    </div>
-  );
-}
-*/
 }

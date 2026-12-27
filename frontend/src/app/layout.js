@@ -1,5 +1,4 @@
 import "./globals.css";
-import { AuthProvider } from "@/components/context/AuthProvider";
 import { UIProvider } from "@/components/context/UIContext";
 import ClientLayout from "@/components/layout/ClientLayout";
 import { getAuthStatus } from "@/lib/auth";

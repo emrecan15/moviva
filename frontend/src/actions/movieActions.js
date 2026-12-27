@@ -1,7 +1,7 @@
 "use server";
 
 import { fetchApi } from "@/lib/fetchClient";
-import { getLists, searchLocalMovies } from "@/lib/movieService";
+import { searchLocalMovies } from "@/lib/movieService";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 
@@ -83,17 +83,6 @@ export async function addMovieToList(listId, movieId) {
     };
   }
 }
-/*
-export async function fetchUserListsAction() {
-  try {
-    const response = await getLists({ page: 0, size: 50 });
-    return response?.content || [];
-  } catch (error) {
-    console.error("Listeler çekilirken hata:", error);
-    return [];
-  }
-}
-  */
 
 export async function fetchUserListsAction() {
   try {

@@ -1,12 +1,10 @@
 # Environment
 .env
-backend/.env
-frontend/.env
-
-# Backend
-backend/target/
-backend/.idea/
-backend/*.iml
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
 
 # Frontend
 frontend/node_modules/
@@ -22,3 +20,42 @@ frontend/.vercel/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local AI agent configuration
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.claude/
+.codex/
+.agents/
+
+# Local tooling
+*.code-workspace
+*.suo
+*.user
+.cursorrules
+.windsurf/
+.gemini/
+.github/copilot-instructions.md
+
+# Temporary files, logs and generated output
+*.tmp
+*.temp
+*.swp
+*~
+tmp/
+temp/
+*.log
+*.log.*
+logs/
+target/
+build/
+dist/
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+surefire-reports/
+failsafe-reports/
+*.lcov

@@ -1,7 +1,6 @@
 package com.filmonersene.website.repositories;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,34 +13,15 @@ import com.filmonersene.website.entities.Movie;
 @Repository
 public interface MovieRepository extends JpaRepository<Movie, Long>{
 
-
-
-
 	int countByRecommendedBy_Id(Long userId);
-
 
 	boolean existsByImdbId(String ImdbId );
 	boolean existsByTmdbId(Integer tmdbId);
 
-	List<Movie> findTop7ByOrderByCreatedAtDesc();
-	
-	Page<Movie> findAll(Pageable pageable);
 	Page<Movie> findByGenres_Name(String genreName, Pageable pageable);
 	
 	@Query("SELECT m.userComment FROM Movie m WHERE m.recommendedBy.id = :userId AND m.id = :id")
     String findUserCommentByUserIdAndMovieId(@Param("userId") Long userId, @Param("id") Long id);
-	
-	/*
-	@Query(value = """
-		    SELECT m.* FROM movies m
-		    LEFT JOIN movie_likes ml ON m.id = ml.movie_id AND ml.liked = true
-		    GROUP BY m.id
-		    ORDER BY COUNT(ml.id) DESC
-		    """,
-		    countQuery = "SELECT COUNT(*) FROM movies",
-		    nativeQuery = true)
-		Page<Movie> findMostLikedMoviesNative(Pageable pageable);
-*/
 	
 	@Query(value = """
 		    SELECT m.*, COUNT(ml.id) as like_count
@@ -53,11 +33,7 @@ public interface MovieRepository extends JpaRepository<Movie, Long>{
 		    countQuery = "SELECT COUNT(*) FROM movies",
 		    nativeQuery = true)
 		Page<Movie> findMostLikedMoviesNative(Pageable pageable);
-	
 
-	
-	
-	
 	@Query(value = """
 		    SELECT m.* FROM movies m
 		    JOIN movie_genres mg ON m.id = mg.movie_id
@@ -76,21 +52,7 @@ public interface MovieRepository extends JpaRepository<Movie, Long>{
 		    """,
 		    nativeQuery = true)
 		Page<Movie> findMostLikedMoviesByGenre(@Param("genre") String genre, Pageable pageable);
-	
-	
-	@Query(value = """
-		    SELECT m.* FROM movies m
-		    LEFT JOIN movie_likes ml ON m.id = ml.movie_id AND ml.liked = true
-		    GROUP BY m.id
-		    ORDER BY COUNT(ml.id) DESC
-		    LIMIT 7
-		    """,
-		    nativeQuery = true)
-		List<Movie> findTop7MostLikedMovies();
 
 	List<Movie> findTop20ByMovieNameContainingIgnoreCase(String movieName);
-
-
-
 
 }

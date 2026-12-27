@@ -37,16 +37,10 @@ export default function AddMoviePopup({ listId }) {
   }, [searchQuery]);
 
   const handleAddToMyList = async (movie) => {
-    console.log(
-      `${movie.movieName} filmi ${listId} ID'li listeye ekleniyor...`,
-    );
-
-    console.log("Movie ID Değeri:", movie.id);
-
     try {
       await addMovieToList(listId, movie.id);
     } catch (error) {
-      console.log("Film listeye eklenirken bir hata oluştu.");
+      console.error("Film listeye eklenirken bir hata oluştu.");
     }
 
     setIsOpen(false);
@@ -137,7 +131,7 @@ export default function AddMoviePopup({ listId }) {
                   </div>
                 ) : searchQuery.length > 0 ? (
                   <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                    "{searchQuery}" ile eşleşen film bulunamadı.
+                    &quot;{searchQuery}&quot; ile eşleşen film bulunamadı.
                   </div>
                 ) : (
                   <div className="flex h-full items-center justify-center text-sm text-gray-400 border-2 border-dashed border-gray-100 rounded-lg">
