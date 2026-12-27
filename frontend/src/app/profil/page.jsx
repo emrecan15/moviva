@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getListMovies, getLists, getUserDetails } from "@/lib/movieService";
 import Link from "next/link";
 import {
@@ -179,7 +180,11 @@ export default async function Profile() {
                           className="flex h-full w-full items-center justify-center overflow-hidden bg-gray-100"
                         >
                           {movie ? (
-                            <img
+                            <Image
+                              unoptimized
+                              loading="eager"
+                              width={500}
+                              height={750}
                               src={`${process.env.NEXT_PUBLIC_TMDB_MEDIA_URL}${movie}`}
                               alt={`Film Posteri ${index + 1}`}
                               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -246,7 +251,11 @@ export default async function Profile() {
                   }`}
                 >
                   <div className="h-16 w-11 shrink-0 overflow-hidden rounded-md bg-gray-100">
-                    <img
+                    <Image
+                      unoptimized
+                      loading="eager"
+                      width={44}
+                      height={64}
                       src={movie.poster}
                       alt={movie.title}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

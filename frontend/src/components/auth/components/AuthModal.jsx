@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 
 import { AUTH_VIEW } from "../constants/auth";
@@ -10,13 +9,7 @@ import ForgotPasswordForm from "./ForgotPasswordForm";
 import authBg from "../../../assets/images/backgrounds/auth-bg.png";
 
 export default function AuthModal({ open, onClose, view, setView }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!open || !mounted) return null;
+  if (!open || typeof document === "undefined") return null;
 
   const modalContent = (
     <div

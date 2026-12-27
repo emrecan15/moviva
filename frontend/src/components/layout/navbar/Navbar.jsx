@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import useMenu from "@/components/hooks/useMenu";
 import DesktopNavbar from "./DesktopNavbar";
 import MobileNavbar from "./MobileNavbar";
 import MobileMenu from "./MobileMenu";
 
 export default function Navbar({ onLoginClick, setView, auth }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menu = useMenu();
+
   return (
     <nav className="flex sticky z-50 top-0 w-full h-16 bg-navbarbg/80 backdrop-blur-md border-b-gray-100 ">
       <DesktopNavbar
@@ -14,10 +15,10 @@ export default function Navbar({ onLoginClick, setView, auth }) {
         setView={setView}
         auth={auth}
       />
-      <MobileNavbar onToggleMenu={() => setIsMenuOpen((prev) => !prev)} />
+      <MobileNavbar onToggleMenu={menu.toggle} />
       <MobileMenu
-        isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
+        isOpen={menu.isOpen}
+        onClose={menu.close}
         onLoginClick={onLoginClick}
         setView={setView}
         auth={auth}

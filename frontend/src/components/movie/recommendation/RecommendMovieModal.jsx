@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import Modal from "../../ui/Modal";
 import { searchMovies } from "../../../api/movieService";
@@ -18,12 +19,16 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (query.trim().length < 2 || selectedMovie) {
+  const updateSearch = (value) => {
+    setQuery(value);
+    if (value.trim().length < 2) {
       setResults([]);
       setLoading(false);
-      return;
     }
+  };
+
+  useEffect(() => {
+    if (query.trim().length < 2 || selectedMovie) return;
 
     const controller = new AbortController();
 
@@ -34,9 +39,9 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
 
         const response = await searchMovies(query.trim(), controller.signal);
 
-        setResults(response.data);
+        if (!controller.signal.aborted) setResults(response.data);
       } catch (error) {
-        if (error.name === "CanceledError") {
+        if (controller.signal.aborted || error.name === "CanceledError") {
           return;
         }
         console.error(error);
@@ -59,8 +64,7 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
 
   const handleMovieSelect = (movie) => {
     setSelectedMovie(movie);
-    setQuery("");
-    setResults([]);
+    updateSearch("");
     setError("");
   };
 
@@ -71,8 +75,7 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
   };
 
   const handleClose = () => {
-    setQuery("");
-    setResults([]);
+    updateSearch("");
     setSelectedMovie(null);
     setComment("");
     setError("");
@@ -144,7 +147,7 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
                 id="movie-search"
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => updateSearch(e.target.value)}
                 placeholder="Film adı yazın..."
                 autoFocus
                 className="h-11 w-full rounded-xl border border-gray-200 px-4 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-danger"
@@ -171,7 +174,11 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
                     >
                       {/* Poster */}
                       {movie.posterUrl ? (
-                        <img
+                        <Image
+                          unoptimized
+                          loading="eager"
+                          width={44}
+                          height={64}
                           src={`https://image.tmdb.org/t/p/w92${movie.posterUrl}`}
                           alt={movie.movieName}
                           className="h-16 w-11 shrink-0 rounded-md object-cover"
@@ -228,7 +235,11 @@ export default function RecommendMovieModal({ isOpen, onClose, onSuccess }) {
               }`}
             >
               {selectedMovie.posterUrl ? (
-                <img
+                <Image
+                  unoptimized
+                  loading="eager"
+                  width={96}
+                  height={144}
                   src={`https://image.tmdb.org/t/p/w185${selectedMovie.posterUrl}`}
                   alt={selectedMovie.movieName}
                   className="h-36 w-24 shrink-0 rounded-lg object-cover"

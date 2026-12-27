@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Genres from "@/components/movie/Genres";
 import { getList, getListMovies } from "@/lib/movieService";
@@ -162,7 +163,11 @@ function ListItem({ movies }) {
             {index + 1}
           </span>
 
-          <img
+          <Image
+            unoptimized
+            loading="eager"
+            width={48}
+            height={64}
             src={`${process.env.NEXT_PUBLIC_TMDB_MEDIA_URL}${movie.posterUrl}`}
             alt={movie.movieName}
             className="w-12 h-16 md:w-14 md:h-18 object-cover rounded-xl shrink-0"

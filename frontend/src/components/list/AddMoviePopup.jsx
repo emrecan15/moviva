@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { IoMdAdd, IoMdClose } from "react-icons/io";
 
@@ -12,28 +13,42 @@ export default function AddMoviePopup({ listId }) {
   const [results, setResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
 
-  useEffect(() => {
-    if (searchQuery.trim().length === 0) {
+  const updateSearch = (value) => {
+    setSearchQuery(value);
+    if (!value.trim()) {
       setResults([]);
       setIsSearching(false);
-      return;
     }
+  };
 
+  const closePopup = () => {
+    setIsOpen(false);
+    updateSearch("");
+  };
+
+  useEffect(() => {
+    if (!searchQuery.trim()) return;
+
+    let active = true;
     const delayDebounceFn = setTimeout(async () => {
       setIsSearching(true);
       try {
         const data = await searchMoviesAction(searchQuery);
 
-        setResults(Array.isArray(data) ? data : []);
+        if (active) setResults(Array.isArray(data) ? data : []);
       } catch (error) {
+        if (!active) return;
         console.error("Arama hatası:", error);
         setResults([]);
       } finally {
-        setIsSearching(false);
+        if (active) setIsSearching(false);
       }
     }, 500);
 
-    return () => clearTimeout(delayDebounceFn);
+    return () => {
+      active = false;
+      clearTimeout(delayDebounceFn);
+    };
   }, [searchQuery]);
 
   const handleAddToMyList = async (movie) => {
@@ -43,9 +58,7 @@ export default function AddMoviePopup({ listId }) {
       console.error("Film listeye eklenirken bir hata oluştu.");
     }
 
-    setIsOpen(false);
-    setSearchQuery("");
-    setResults([]);
+    closePopup();
   };
 
   return (
@@ -65,11 +78,7 @@ export default function AddMoviePopup({ listId }) {
             <div className="flex justify-between items-center p-4 border-b border-gray-100 shrink-0">
               <h3 className="font-semibold text-lg">Listeye Film Ekle</h3>
               <button
-                onClick={() => {
-                  setIsOpen(false);
-                  setSearchQuery("");
-                  setResults([]);
-                }}
+                onClick={closePopup}
                 className="text-gray-400 hover:text-gray-700 transition-colors cursor-pointer"
               >
                 <IoMdClose size={24} />
@@ -81,7 +90,7 @@ export default function AddMoviePopup({ listId }) {
                 type="text"
                 placeholder="Film adı ara..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => updateSearch(e.target.value)}
                 className="w-full text-sm border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-danger transition-all mb-4 shrink-0"
                 autoFocus
               />
@@ -103,7 +112,11 @@ export default function AddMoviePopup({ listId }) {
                           {/* Küçük Afiş */}
                           <div className="w-10 h-14 bg-gray-200 rounded overflow-hidden shrink-0">
                             {movie.posterUrl && (
-                              <img
+                              <Image
+                                unoptimized
+                                loading="eager"
+                                width={92}
+                                height={138}
                                 src={`${process.env.NEXT_PUBLIC_TMDB_MEDIA_URL || ""}${movie.posterUrl}`}
                                 alt={movie.movieName}
                                 className="w-full h-full object-cover"

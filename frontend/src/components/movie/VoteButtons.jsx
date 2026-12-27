@@ -1,26 +1,19 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { FaRegHeart, FaHeart } from "react-icons/fa6";
 import { BiDislike, BiSolidDislike } from "react-icons/bi";
 
 import { voteMovieAction } from "@/actions/movieActions";
 
 export default function VoteButtons({ movie, isLoggedIn, onAuthRequired }) {
-  const [likes, setLikes] = useState(movie.likes ?? 0);
-  const [dislikes, setDislikes] = useState(movie.dislikes ?? 0);
-
-  const [liked, setLiked] = useState(movie.likedByUser ?? false);
-  const [disliked, setDisliked] = useState(movie.dislikedByUser ?? false);
-
+  const [vote, setVote] = useState(null);
   const [isPending, startTransition] = useTransition();
-
-  useEffect(() => {
-    setLikes(movie.likes ?? 0);
-    setDislikes(movie.dislikes ?? 0);
-    setLiked(movie.likedByUser ?? false);
-    setDisliked(movie.dislikedByUser ?? false);
-  }, [movie]);
+  const current = vote?.movie === movie ? vote.data : null;
+  const likes = current?.likes ?? movie.likes ?? 0;
+  const dislikes = current?.dislikes ?? movie.dislikes ?? 0;
+  const liked = current?.liked ?? movie.likedByUser ?? false;
+  const disliked = current?.disliked ?? movie.dislikedByUser ?? false;
 
   const handleVote = (type) => {
     if (!isLoggedIn) {
@@ -38,12 +31,7 @@ export default function VoteButtons({ movie, isLoggedIn, onAuthRequired }) {
         return;
       }
 
-      const data = result.data;
-
-      setLikes(data.likes);
-      setDislikes(data.dislikes);
-      setLiked(data.liked);
-      setDisliked(data.disliked);
+      setVote({ movie, data: result.data });
     });
   };
 

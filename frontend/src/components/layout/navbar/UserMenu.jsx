@@ -1,31 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { FiUser, FiLogOut, FiSettings, FiChevronDown } from "react-icons/fi";
+import useMenu from "@/components/hooks/useMenu";
 import useClickOutside from "@/components/hooks/useClickOutside";
 import Link from "next/link";
 import { logoutAction } from "@/actions/authActions";
 import { usePathname, useRouter } from "next/navigation";
 
 export default function UserMenu({ auth }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, close, toggle } = useMenu();
   const menuRef = useRef(null);
   const router = useRouter();
   const pathname = usePathname();
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
-  useClickOutside(menuRef, () => {
-    setIsOpen(false);
-  });
+  useClickOutside(menuRef, close);
 
   const username = auth?.username ?? "";
   const avatar = username.charAt(0).toUpperCase();
 
   const handleLogout = async () => {
-    setIsOpen(false);
+    close();
     await logoutAction();
 
     const isProtected =
@@ -42,7 +37,7 @@ export default function UserMenu({ auth }) {
     <div ref={menuRef} className="relative">
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={toggle}
         className="flex items-center gap-2 rounded-full transition-opacity hover:opacity-80 cursor-pointer"
         aria-expanded={isOpen}
         aria-label="Kullanıcı menüsü"
@@ -70,7 +65,7 @@ export default function UserMenu({ auth }) {
         <div className="absolute right-0 top-12 z-50 w-52 rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
           <Link
             href="/profil"
-            onClick={() => setIsOpen(false)}
+            onClick={close}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition-colors hover:bg-gray-100 cursor-pointer"
           >
             <FiUser />
@@ -79,7 +74,7 @@ export default function UserMenu({ auth }) {
 
           <Link
             href="/ayarlar"
-            onClick={() => setIsOpen(false)}
+            onClick={close}
             className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-700 transition-colors hover:bg-gray-100 cursor-pointer"
           >
             <FiSettings />

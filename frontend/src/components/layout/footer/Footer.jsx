@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   BsFacebook,
   BsTwitterX,
@@ -182,7 +183,11 @@ function FooterTmdb() {
         rel="noreferrer"
         className="inline-flex items-center gap-3 rounded-2xl border border-rating bg-background p-4 transition-all duration-300 hover:border-danger hover:shadow-lg"
       >
-        <img
+        <Image
+          unoptimized
+          loading="eager"
+          width={44}
+          height={44}
           src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"
           alt="TMDB"
           className="h-11 w-11 rounded"

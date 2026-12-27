@@ -4,8 +4,6 @@ import AuthSection from "./AuthSection";
 import { navbarLinks } from "./navbarLinks";
 import NavLinks from "./NavLinks";
 import { useUI } from "@/components/context/UIContext";
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 
 export default function MobileMenu({
   isOpen,
@@ -16,13 +14,6 @@ export default function MobileMenu({
 }) {
   const isAuthenticated = auth?.authenticated ?? false;
   const { openRecommendModal } = useUI();
-  const pathname = usePathname();
-
-  useEffect(() => {
-    if (isOpen) {
-      onClose();
-    }
-  }, [pathname]);
 
   const handleRecommendClick = () => {
     openRecommendModal();

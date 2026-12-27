@@ -10,24 +10,13 @@ import { createPortal } from "react-dom";
 import { IoMdClose, IoMdAdd } from "react-icons/io";
 import { toast } from "react-toastify";
 
-export default function SaveToMyListModal({
-  isOpen,
-  onClose,
-  movieId,
-  movieName,
-}) {
-  const [mounted, setMounted] = useState(false);
-
+export default function SaveToMyListModal({ isOpen, onClose, movieId }) {
   const [userLists, setUserLists] = useState([]);
-  const [selectedListIds, setSelectedListIds] = useState([]);
-  const [isCreatingNew, setIsCreatingNew] = useState(false);
-  const [newListName, setNewListName] = useState("");
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    if (!isOpen) return;
 
-  useEffect(() => {
+    let active = true;
     const loadLists = async () => {
       try {
         const response = await fetchUserListsAction({ page: 0, size: 10 });
@@ -36,21 +25,36 @@ export default function SaveToMyListModal({
           ? response
           : response?.content || [];
 
-        setUserLists(listsData);
+        if (active) setUserLists(listsData);
       } catch (error) {
         console.error("Listeler yüklenemedi:", error);
-        setUserLists([]);
+        if (active) setUserLists([]);
       }
     };
 
-    if (isOpen) {
-      loadLists();
-    } else {
-      setSelectedListIds([]);
-      setIsCreatingNew(false);
-      setNewListName("");
-    }
+    loadLists();
+    return () => {
+      active = false;
+    };
   }, [isOpen]);
+
+  if (!isOpen || typeof document === "undefined") return null;
+
+  return createPortal(
+    <SaveListForm
+      userLists={userLists}
+      setUserLists={setUserLists}
+      movieId={movieId}
+      onClose={onClose}
+    />,
+    document.body,
+  );
+}
+
+function SaveListForm({ userLists, setUserLists, movieId, onClose }) {
+  const [selectedListIds, setSelectedListIds] = useState([]);
+  const [isCreatingNew, setIsCreatingNew] = useState(false);
+  const [newListName, setNewListName] = useState("");
 
   const handleCheckboxChange = (listId) => {
     setSelectedListIds((prev) =>
@@ -100,9 +104,7 @@ export default function SaveToMyListModal({
     onClose();
   };
 
-  if (!isOpen || !mounted) return null;
-
-  const modalContent = (
+  return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
       onClick={onClose}
@@ -194,6 +196,4 @@ export default function SaveToMyListModal({
       </div>
     </div>
   );
-
-  return createPortal(modalContent, document.body);
 }
